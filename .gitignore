@@ -11,7 +11,7 @@ env/
 .DS_Store
 Thumbs.db
 
-# Sensitive / real credit card data files (PRD Section 11)
+# Sensitive / real credit card data files
 creditcard.csv
 data/real_*.csv
 data/creditcard.csv

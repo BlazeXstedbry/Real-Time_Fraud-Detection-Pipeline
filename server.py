@@ -24,6 +24,7 @@ AUTHORIZED_ADMIN_EMAILS = [
     "avyukt.blazex@gmail.com",
     "tanay1453ag@gmail.com",
 ]
+ADMIN_PASSWORD = os.environ.get("RISK_ADMIN_PASSWORD", "1234")
 
 
 class FraudPipelineHandler(http.server.SimpleHTTPRequestHandler):
@@ -34,7 +35,7 @@ class FraudPipelineHandler(http.server.SimpleHTTPRequestHandler):
         # Enable CORS for local development
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-User-Email, Authorization")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-User-Email, X-Admin-Password, Authorization")
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -170,9 +171,10 @@ class FraudPipelineHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         if self.path == "/api/rules":
-            # Security verification: Check X-User-Email header
+            # Security verification: Check X-User-Email and X-Admin-Password headers
             user_email = (self.headers.get("X-User-Email") or "").strip().lower()
-            if user_email not in AUTHORIZED_ADMIN_EMAILS:
+            admin_password = self.headers.get("X-Admin-Password") or ""
+            if user_email not in AUTHORIZED_ADMIN_EMAILS or admin_password != ADMIN_PASSWORD:
                 self.send_response(403)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()

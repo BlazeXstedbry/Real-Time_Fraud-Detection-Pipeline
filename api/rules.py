@@ -10,6 +10,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from api._telemetry import (
+    ADMIN_PASSWORD,
     AUTHORIZED_ADMIN_EMAILS,
     compute_stats_payload,
     send_json,
@@ -71,7 +72,8 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         user_email = (self.headers.get("X-User-Email") or "").strip().lower()
-        if user_email not in AUTHORIZED_ADMIN_EMAILS:
+        admin_password = self.headers.get("X-Admin-Password") or ""
+        if user_email not in AUTHORIZED_ADMIN_EMAILS or admin_password != ADMIN_PASSWORD:
             send_json(
                 self,
                 403,

@@ -18,6 +18,7 @@
     'avyukt.blazex@gmail.com',
     'tanay1453ag@gmail.com'
   ];
+  const ADMIN_PASSWORD = '1234';
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const STORAGE_KEY_AUTH = 'pst_ad_171_session';
@@ -43,6 +44,7 @@
   const loginGateModal = document.getElementById('loginGateModal');
   const adminLoginForm = document.getElementById('adminLoginForm');
   const adminEmailInput = document.getElementById('adminEmailInput');
+  const adminPasswordInput = document.getElementById('adminPasswordInput');
   const btnContinueAnalyst = document.getElementById('btnContinueAnalyst');
   const loginFeedback = document.getElementById('loginFeedback');
   
@@ -180,9 +182,16 @@
         const session = JSON.parse(raw);
         if (session && session.email && EMAIL_REGEX.test(session.email)) {
           const email = normalizeEmail(session.email);
+          const role = determineRole(email);
+          if (role === 'RISK_ADMIN' && session.adminPassword !== ADMIN_PASSWORD) {
+            safeStorageRemove(STORAGE_KEY_AUTH);
+            showLoginModal();
+            return;
+          }
           currentUser = {
             email: email,
-            role: determineRole(email),
+            role: role,
+            adminPassword: role === 'RISK_ADMIN' ? session.adminPassword : '',
             name: session.name || email.split('@')[0],
             loginTime: session.loginTime || new Date().toISOString()
           };
@@ -203,6 +212,7 @@
     loginGateModal.classList.remove('d-none');
     document.body.classList.add('auth-locked');
     if (adminEmailInput) adminEmailInput.value = '';
+    if (adminPasswordInput) adminPasswordInput.value = '';
     clearLoginError();
   }
 
@@ -211,23 +221,25 @@
     document.body.classList.remove('auth-locked');
   }
 
-  function handleAdminLogin(rawEmail) {
+  function handleAdminLogin(rawEmail, rawPassword) {
     clearLoginError();
     const email = normalizeEmail(rawEmail);
+    const password = rawPassword || '';
 
     if (!EMAIL_REGEX.test(email)) {
       showLoginError('Please enter a valid administrator email address.');
       return false;
     }
 
-    if (!ADMIN_EMAILS.includes(email)) {
-      showLoginError('Access denied. Only authorized Risk Admin emails can sign in here. Use Risk Analyst access below.');
+    if (!ADMIN_EMAILS.includes(email) || password !== ADMIN_PASSWORD) {
+      showLoginError('Invalid administrator email or password. Use Risk Analyst access below for read-only mode.');
       return false;
     }
 
     currentUser = {
       email: email,
       role: 'RISK_ADMIN',
+      adminPassword: password,
       name: email.split('@')[0],
       loginTime: new Date().toISOString()
     };
@@ -992,7 +1004,8 @@
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-User-Email': currentUser.email
+          'X-User-Email': currentUser.email,
+          'X-Admin-Password': currentUser.adminPassword || ''
         },
         body: JSON.stringify(updated)
       });
@@ -1053,7 +1066,10 @@
     if (adminLoginForm) {
       adminLoginForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        handleAdminLogin(adminEmailInput ? adminEmailInput.value : '');
+        handleAdminLogin(
+          adminEmailInput ? adminEmailInput.value : '',
+          adminPasswordInput ? adminPasswordInput.value : ''
+        );
       });
     }
     if (btnContinueAnalyst) {

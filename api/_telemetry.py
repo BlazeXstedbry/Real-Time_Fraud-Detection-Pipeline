@@ -11,13 +11,14 @@ AUTHORIZED_ADMIN_EMAILS = {
     "avyukt.blazex@gmail.com",
     "tanay1453ag@gmail.com",
 }
+ADMIN_PASSWORD = os.environ.get("RISK_ADMIN_PASSWORD", "1234")
 
 
 def set_cors_headers(req_handler: Any) -> None:
     """Attach standard CORS headers for browser requests."""
     req_handler.send_header("Access-Control-Allow-Origin", "*")
     req_handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-    req_handler.send_header("Access-Control-Allow-Headers", "Content-Type, X-User-Email, Authorization")
+    req_handler.send_header("Access-Control-Allow-Headers", "Content-Type, X-User-Email, X-Admin-Password, Authorization")
 
 
 def send_json(req_handler: Any, status_code: int, payload: Dict[str, Any]) -> None:
