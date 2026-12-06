@@ -2,10 +2,12 @@
 **Minimalist Monochrome FinTech Dashboard, Sliding-Window Stream Engine & Google OAuth RBAC**
 
 ![Python](https://img.shields.io/badge/Python-3.13-black.svg)
-![Theme](https://img.shields.io/badge/Design-Monochrome_FinTech-black.svg)
+![Theme](https://img.shields.io/badge/Design-Dual_Mode_FinTech-black.svg)
 ![Auth](https://img.shields.io/badge/Auth-Google_OAuth_&_Firebase-black.svg)
 ![Tests](https://img.shields.io/badge/Pytest-13_Passed-black.svg)
 ![SLA](https://img.shields.io/badge/Throughput-10k_in_0.03s-black.svg)
+
+**Live Demo:** [https://real-time-fraud-detection-pipeline-livid.vercel.app](https://real-time-fraud-detection-pipeline-livid.vercel.app)
 
 ---
 
@@ -64,9 +66,14 @@ Authentication is powered by **Firebase Authentication** with **Google OAuth** a
 
 ### Security Implementation Highlights:
 1. **No Client Role Escalation:** Roles are assigned based on trusted admin lists and Firestore `/roles/{uid}` documents. Modifying `localStorage` cannot elevate an Analyst to Admin.
-2. **Backend Header & Token Verification:** `server.py` enforces authorization on `POST /api/rules`. Any unauthorized request receives `HTTP 403 Forbidden`.
+2. **Backend Header & Token Verification:** `server.py` and `api/rules.py` enforce authorization on `POST /api/rules`. Any unauthorized request receives `HTTP 403 Forbidden`.
 3. **Firestore Security Rules:** Defined in [`firestore.rules`](firestore.rules). Write access to `/roles/{uid}` is denied to all clients; write access to `/rules/{ruleId}` is restricted exclusively to authorized Admins.
 4. **Zero XSS Vulnerability:** All table cells, card IDs, and reasons are inserted via `element.textContent`, never `innerHTML`.
+
+### Enabling Live Google OAuth for Risk Admin
+1. In the **Firebase Console** (`Project Settings -> General -> Your apps -> Web app`), copy your `firebaseConfig` object and paste its values (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`) into [`firebase-config.js`](firebase-config.js).
+2. Under **Authentication -> Sign-in method**, enable the **Google** provider.
+3. Under **Authentication -> Settings -> Authorized domains**, add `real-time-fraud-detection-pipeline-livid.vercel.app` (and `localhost` for local testing).
 
 ---
 
