@@ -1,19 +1,19 @@
 /**
- * Real-Time Fraud Detection Pipeline (PST_AD_171)
  * Firebase Authentication & Security Configuration
  * 
  * Provides Google OAuth authentication, session persistence, and Firestore role verification.
  * Note: Never store service account keys or private secrets in frontend code.
  */
 
-// Replace these placeholders with your Firebase project credentials from the Firebase Console
+// Live Firebase Web App configuration for project: rtf-detection-pipeline
 const firebaseConfig = {
-  apiKey: window.ENV_FIREBASE_API_KEY || "AIzaSy_DEMO_KEY_REPLACE_WITH_YOUR_FIREBASE_KEY",
-  authDomain: "fraud-pipeline-pst-ad-171.firebaseapp.com",
-  projectId: "fraud-pipeline-pst-ad-171",
-  storageBucket: "fraud-pipeline-pst-ad-171.appspot.com",
-  messagingSenderId: "109876543210",
-  appId: "1:109876543210:web:9876543210abcdef"
+  apiKey: window.ENV_FIREBASE_API_KEY || "AIzaSyDKTYZl_BYuTjzfDE4GZuVDvOgqAfB0XHw",
+  authDomain: "rtf-detection-pipeline.firebaseapp.com",
+  projectId: "rtf-detection-pipeline",
+  storageBucket: "rtf-detection-pipeline.firebasestorage.app",
+  messagingSenderId: "1006531620099",
+  appId: "1:1006531620099:web:d8deda2b0995176dfd8d36",
+  measurementId: "G-TQBN9HNNV4"
 };
 
 // Authorized Risk Admin emails (enforced strictly via backend & security rules)
