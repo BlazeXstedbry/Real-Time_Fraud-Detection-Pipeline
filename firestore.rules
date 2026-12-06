@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: Check if user is an authorized Risk Admin
+    function isRiskAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email == 'avyukt.blazex@gmail.com' ||
+        request.auth.token.email == 'tanay.pstju26@medhaviskillsuniversity.edu.in' ||
+        request.auth.token.admin == true
+      );
+    }
+
+    // User Roles Collection:
+    // Only the user themselves can read their role document.
+    // Client write is completely forbidden: roles must be provisioned by backend or Firebase Admin SDK.
+    match /roles/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow write: if false; 
+    }
+
+    // Rules Configuration Collection:
+    // Any authenticated Risk Analyst or Admin can view the rule configurations.
+    // Only verified Risk Admins can update rule thresholds.
+    match /rules/{ruleId} {
+      allow read: if isAuthenticated();
+      allow write: if isRiskAdmin();
+    }
+
+    // Audit Log Collection:
+    // Only Admins can view or append to audit trail records.
+    match /audit_logs/{logId} {
+      allow read, create: if isRiskAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

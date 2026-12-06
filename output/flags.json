@@ -1,0 +1,2209 @@
+[
+  {
+    "txn_id": "T1096",
+    "card_id": "CARD_9075",
+    "timestamp": "2026-10-01T00:37:20",
+    "amount": 32.25,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T1098",
+    "card_id": "CARD_9075",
+    "timestamp": "2026-10-01T00:37:55",
+    "amount": 86.47,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T1100",
+    "card_id": "CARD_9075",
+    "timestamp": "2026-10-01T00:38:30",
+    "amount": 43.51,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T1103",
+    "card_id": "CARD_9075",
+    "timestamp": "2026-10-01T00:39:05",
+    "amount": 87.28,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T1231",
+    "card_id": "CARD_9116",
+    "timestamp": "2026-10-01T01:31:05",
+    "amount": 5252.3,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1233",
+    "card_id": "CARD_9116",
+    "timestamp": "2026-10-01T01:31:50",
+    "amount": 4817.44,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1346",
+    "card_id": "CARD_9047",
+    "timestamp": "2026-10-01T02:18:14",
+    "amount": 92832,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹92,832 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1442",
+    "card_id": "CARD_9081",
+    "timestamp": "2026-10-01T02:57:28",
+    "amount": 71.69,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T1446",
+    "card_id": "CARD_9081",
+    "timestamp": "2026-10-01T02:58:03",
+    "amount": 49.76,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T1462",
+    "card_id": "CARD_9119",
+    "timestamp": "2026-10-01T03:01:38",
+    "amount": 7005.56,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1464",
+    "card_id": "CARD_9119",
+    "timestamp": "2026-10-01T03:02:23",
+    "amount": 2592.65,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1467",
+    "card_id": "CARD_9119",
+    "timestamp": "2026-10-01T03:03:08",
+    "amount": 9199,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1562",
+    "card_id": "CARD_9057",
+    "timestamp": "2026-10-01T03:42:01",
+    "amount": 82976.88,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹82,976.88 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1604",
+    "card_id": "CARD_9052",
+    "timestamp": "2026-10-01T03:57:40",
+    "amount": 83984.82,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹83,984.82 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1637",
+    "card_id": "CARD_9065",
+    "timestamp": "2026-10-01T04:10:45",
+    "amount": 54381,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹54,381 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1654",
+    "card_id": "CARD_9060",
+    "timestamp": "2026-10-01T04:17:10",
+    "amount": 59820,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹59,820 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1676",
+    "card_id": "CARD_9053",
+    "timestamp": "2026-10-01T04:25:49",
+    "amount": 71124,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹71,124 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1761",
+    "card_id": "CARD_9067",
+    "timestamp": "2026-10-01T05:00:22",
+    "amount": 80264.17,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹80,264.17 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1788",
+    "card_id": "CARD_9046",
+    "timestamp": "2026-10-01T05:11:10",
+    "amount": 85622,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹85,622 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1871",
+    "card_id": "CARD_9038",
+    "timestamp": "2026-10-01T05:45:05",
+    "amount": 56068,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹56,068 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T1916",
+    "card_id": "CARD_9130",
+    "timestamp": "2026-10-01T06:00:27",
+    "amount": 7067.73,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1919",
+    "card_id": "CARD_9130",
+    "timestamp": "2026-10-01T06:01:12",
+    "amount": 8334.74,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T1921",
+    "card_id": "CARD_9130",
+    "timestamp": "2026-10-01T06:01:57",
+    "amount": 6905.29,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2036",
+    "card_id": "CARD_9058",
+    "timestamp": "2026-10-01T06:48:28",
+    "amount": 96002.43,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹96,002.43 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2041",
+    "card_id": "CARD_9003",
+    "timestamp": "2026-10-01T06:50:21",
+    "amount": 62385.3,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹62,385.30 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2119",
+    "card_id": "CARD_9014",
+    "timestamp": "2026-10-01T07:22:16",
+    "amount": 70056,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹70,056 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2145",
+    "card_id": "CARD_9121",
+    "timestamp": "2026-10-01T07:30:57",
+    "amount": 1772.34,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2148",
+    "card_id": "CARD_9121",
+    "timestamp": "2026-10-01T07:31:42",
+    "amount": 4032.22,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2152",
+    "card_id": "CARD_9121",
+    "timestamp": "2026-10-01T07:32:27",
+    "amount": 8025.35,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2181",
+    "card_id": "CARD_9134",
+    "timestamp": "2026-10-01T07:42:45",
+    "amount": 3294.91,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2190",
+    "card_id": "CARD_9033",
+    "timestamp": "2026-10-01T07:45:54",
+    "amount": 93349,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹93,349 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2277",
+    "card_id": "CARD_9029",
+    "timestamp": "2026-10-01T08:21:29",
+    "amount": 84381.24,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹84,381.24 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2290",
+    "card_id": "CARD_9128",
+    "timestamp": "2026-10-01T08:24:12",
+    "amount": 2183.15,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2295",
+    "card_id": "CARD_9128",
+    "timestamp": "2026-10-01T08:24:57",
+    "amount": 6232.44,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2299",
+    "card_id": "CARD_9120",
+    "timestamp": "2026-10-01T08:26:09",
+    "amount": 1830.77,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2302",
+    "card_id": "CARD_9120",
+    "timestamp": "2026-10-01T08:26:54",
+    "amount": 8093.74,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2360",
+    "card_id": "CARD_9044",
+    "timestamp": "2026-10-01T08:49:40",
+    "amount": 63775,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹63,775 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2402",
+    "card_id": "CARD_9010",
+    "timestamp": "2026-10-01T09:06:22",
+    "amount": 98223,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹98,223 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2436",
+    "card_id": "CARD_9127",
+    "timestamp": "2026-10-01T09:18:47",
+    "amount": 5095.99,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2439",
+    "card_id": "CARD_9127",
+    "timestamp": "2026-10-01T09:19:32",
+    "amount": 4027.86,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2442",
+    "card_id": "CARD_9127",
+    "timestamp": "2026-10-01T09:20:17",
+    "amount": 3295.57,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2449",
+    "card_id": "CARD_9110",
+    "timestamp": "2026-10-01T09:21:52",
+    "amount": 3581.38,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2451",
+    "card_id": "CARD_9110",
+    "timestamp": "2026-10-01T09:22:37",
+    "amount": 7721.8,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2454",
+    "card_id": "CARD_9110",
+    "timestamp": "2026-10-01T09:23:22",
+    "amount": 6634.06,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T2676",
+    "card_id": "CARD_9080",
+    "timestamp": "2026-10-01T10:54:23",
+    "amount": 63.68,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2678",
+    "card_id": "CARD_9080",
+    "timestamp": "2026-10-01T10:54:58",
+    "amount": 55.09,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2681",
+    "card_id": "CARD_9080",
+    "timestamp": "2026-10-01T10:55:33",
+    "amount": 27.93,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2683",
+    "card_id": "CARD_9080",
+    "timestamp": "2026-10-01T10:56:08",
+    "amount": 50.53,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2716",
+    "card_id": "CARD_9026",
+    "timestamp": "2026-10-01T11:08:46",
+    "amount": 81803.69,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹81,803.69 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2765",
+    "card_id": "CARD_9066",
+    "timestamp": "2026-10-01T11:28:50",
+    "amount": 54701.78,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹54,701.78 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2776",
+    "card_id": "CARD_9074",
+    "timestamp": "2026-10-01T11:32:22",
+    "amount": 67.82,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2778",
+    "card_id": "CARD_9074",
+    "timestamp": "2026-10-01T11:32:57",
+    "amount": 94.11,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2780",
+    "card_id": "CARD_9074",
+    "timestamp": "2026-10-01T11:33:32",
+    "amount": 70.78,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2795",
+    "card_id": "CARD_9006",
+    "timestamp": "2026-10-01T11:38:33",
+    "amount": 85161,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹85,161 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2829",
+    "card_id": "CARD_9015",
+    "timestamp": "2026-10-01T11:51:38",
+    "amount": 69583,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹69,583 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T2987",
+    "card_id": "CARD_9083",
+    "timestamp": "2026-10-01T12:56:43",
+    "amount": 89.71,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2989",
+    "card_id": "CARD_9083",
+    "timestamp": "2026-10-01T12:57:18",
+    "amount": 79.77,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2991",
+    "card_id": "CARD_9083",
+    "timestamp": "2026-10-01T12:57:53",
+    "amount": 53.82,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T2993",
+    "card_id": "CARD_9083",
+    "timestamp": "2026-10-01T12:58:28",
+    "amount": 71.89,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3054",
+    "card_id": "CARD_9118",
+    "timestamp": "2026-10-01T13:19:44",
+    "amount": 1360.88,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3057",
+    "card_id": "CARD_9118",
+    "timestamp": "2026-10-01T13:20:29",
+    "amount": 1632.31,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3059",
+    "card_id": "CARD_9118",
+    "timestamp": "2026-10-01T13:21:14",
+    "amount": 3061.04,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3100",
+    "card_id": "CARD_9126",
+    "timestamp": "2026-10-01T13:34:40",
+    "amount": 4195.31,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3103",
+    "card_id": "CARD_9126",
+    "timestamp": "2026-10-01T13:35:25",
+    "amount": 1317.43,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3223",
+    "card_id": "CARD_9091",
+    "timestamp": "2026-10-01T14:24:01",
+    "amount": 89.45,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3225",
+    "card_id": "CARD_9091",
+    "timestamp": "2026-10-01T14:24:36",
+    "amount": 68.62,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3227",
+    "card_id": "CARD_9091",
+    "timestamp": "2026-10-01T14:25:11",
+    "amount": 71.44,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3229",
+    "card_id": "CARD_9091",
+    "timestamp": "2026-10-01T14:25:46",
+    "amount": 33.72,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3261",
+    "card_id": "CARD_9112",
+    "timestamp": "2026-10-01T14:35:45",
+    "amount": 5303.33,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3264",
+    "card_id": "CARD_9112",
+    "timestamp": "2026-10-01T14:36:30",
+    "amount": 2424.84,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3268",
+    "card_id": "CARD_9112",
+    "timestamp": "2026-10-01T14:37:15",
+    "amount": 1246.02,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3277",
+    "card_id": "CARD_9042",
+    "timestamp": "2026-10-01T14:39:50",
+    "amount": 85865,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹85,865 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3426",
+    "card_id": "CARD_9007",
+    "timestamp": "2026-10-01T15:41:43",
+    "amount": 97467,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹97,467 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3513",
+    "card_id": "CARD_9001",
+    "timestamp": "2026-10-01T16:16:13",
+    "amount": 58628,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹58,628 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3517",
+    "card_id": "CARD_9086",
+    "timestamp": "2026-10-01T16:17:08",
+    "amount": 44.5,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3519",
+    "card_id": "CARD_9086",
+    "timestamp": "2026-10-01T16:17:43",
+    "amount": 29.86,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3522",
+    "card_id": "CARD_9086",
+    "timestamp": "2026-10-01T16:18:18",
+    "amount": 79.13,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3560",
+    "card_id": "CARD_9129",
+    "timestamp": "2026-10-01T16:31:47",
+    "amount": 9065,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3563",
+    "card_id": "CARD_9129",
+    "timestamp": "2026-10-01T16:32:32",
+    "amount": 6391.77,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T3576",
+    "card_id": "CARD_9013",
+    "timestamp": "2026-10-01T16:36:42",
+    "amount": 88720.75,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹88,720.75 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3589",
+    "card_id": "CARD_9019",
+    "timestamp": "2026-10-01T16:41:43",
+    "amount": 91035.62,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹91,035.62 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3751",
+    "card_id": "CARD_9017",
+    "timestamp": "2026-10-01T17:50:35",
+    "amount": 59761,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹59,761 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3794",
+    "card_id": "CARD_9054",
+    "timestamp": "2026-10-01T18:07:23",
+    "amount": 61100.53,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹61,100.53 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3795",
+    "card_id": "CARD_9084",
+    "timestamp": "2026-10-01T18:07:25",
+    "amount": 51.78,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3797",
+    "card_id": "CARD_9084",
+    "timestamp": "2026-10-01T18:08:00",
+    "amount": 27.71,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3868",
+    "card_id": "CARD_9090",
+    "timestamp": "2026-10-01T18:36:03",
+    "amount": 89.79,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3871",
+    "card_id": "CARD_9090",
+    "timestamp": "2026-10-01T18:36:38",
+    "amount": 62.69,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3874",
+    "card_id": "CARD_9090",
+    "timestamp": "2026-10-01T18:37:13",
+    "amount": 75.36,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3876",
+    "card_id": "CARD_9090",
+    "timestamp": "2026-10-01T18:37:48",
+    "amount": 76.94,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3960",
+    "card_id": "CARD_9032",
+    "timestamp": "2026-10-01T19:11:45",
+    "amount": 98164.68,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹98,164.68 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3976",
+    "card_id": "CARD_9077",
+    "timestamp": "2026-10-01T19:16:31",
+    "amount": 31.46,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3978",
+    "card_id": "CARD_9009",
+    "timestamp": "2026-10-01T19:16:42",
+    "amount": 90338.59,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹90,338.59 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3979",
+    "card_id": "CARD_9077",
+    "timestamp": "2026-10-01T19:17:06",
+    "amount": 54.65,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3987",
+    "card_id": "CARD_9061",
+    "timestamp": "2026-10-01T19:19:41",
+    "amount": 96009.61,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹96,009.61 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T3995",
+    "card_id": "CARD_9073",
+    "timestamp": "2026-10-01T19:21:50",
+    "amount": 86.55,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T3997",
+    "card_id": "CARD_9073",
+    "timestamp": "2026-10-01T19:22:25",
+    "amount": 50.87,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4019",
+    "card_id": "CARD_9020",
+    "timestamp": "2026-10-01T19:30:46",
+    "amount": 55143.96,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹55,143.96 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T4056",
+    "card_id": "CARD_9133",
+    "timestamp": "2026-10-01T19:43:15",
+    "amount": 5101.09,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4059",
+    "card_id": "CARD_9133",
+    "timestamp": "2026-10-01T19:44:00",
+    "amount": 3966.46,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4129",
+    "card_id": "CARD_9078",
+    "timestamp": "2026-10-01T20:12:00",
+    "amount": 69.6,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4133",
+    "card_id": "CARD_9078",
+    "timestamp": "2026-10-01T20:12:35",
+    "amount": 43.34,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4146",
+    "card_id": "CARD_9048",
+    "timestamp": "2026-10-01T20:17:41",
+    "amount": 83776,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹83,776 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T4168",
+    "card_id": "CARD_9123",
+    "timestamp": "2026-10-01T20:24:24",
+    "amount": 2960.59,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4170",
+    "card_id": "CARD_9123",
+    "timestamp": "2026-10-01T20:25:09",
+    "amount": 4024.81,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4173",
+    "card_id": "CARD_9123",
+    "timestamp": "2026-10-01T20:25:54",
+    "amount": 7019.83,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4306",
+    "card_id": "CARD_9011",
+    "timestamp": "2026-10-01T21:21:54",
+    "amount": 91396.72,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹91,396.72 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T4386",
+    "card_id": "CARD_9092",
+    "timestamp": "2026-10-01T21:55:17",
+    "amount": 53.17,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4388",
+    "card_id": "CARD_9092",
+    "timestamp": "2026-10-01T21:55:52",
+    "amount": 45.7,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4437",
+    "card_id": "CARD_9132",
+    "timestamp": "2026-10-01T22:14:20",
+    "amount": 1414.68,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4440",
+    "card_id": "CARD_9132",
+    "timestamp": "2026-10-01T22:15:05",
+    "amount": 9183.86,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4444",
+    "card_id": "CARD_9132",
+    "timestamp": "2026-10-01T22:15:50",
+    "amount": 6073.12,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4469",
+    "card_id": "CARD_9125",
+    "timestamp": "2026-10-01T22:23:35",
+    "amount": 3286.65,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4473",
+    "card_id": "CARD_9125",
+    "timestamp": "2026-10-01T22:24:20",
+    "amount": 7186.66,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4474",
+    "card_id": "CARD_9037",
+    "timestamp": "2026-10-01T22:24:32",
+    "amount": 63373,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹63,373 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T4477",
+    "card_id": "CARD_9125",
+    "timestamp": "2026-10-01T22:25:05",
+    "amount": 2192.3,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4549",
+    "card_id": "CARD_9089",
+    "timestamp": "2026-10-01T22:53:38",
+    "amount": 51.96,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4551",
+    "card_id": "CARD_9089",
+    "timestamp": "2026-10-01T22:54:13",
+    "amount": 65.36,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4556",
+    "card_id": "CARD_9021",
+    "timestamp": "2026-10-01T22:55:50",
+    "amount": 62099,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹62,099 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T4786",
+    "card_id": "CARD_9115",
+    "timestamp": "2026-10-02T00:33:05",
+    "amount": 5703.67,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4790",
+    "card_id": "CARD_9115",
+    "timestamp": "2026-10-02T00:33:50",
+    "amount": 1716.81,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4792",
+    "card_id": "CARD_9115",
+    "timestamp": "2026-10-02T00:34:35",
+    "amount": 4432.66,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T4948",
+    "card_id": "CARD_9087",
+    "timestamp": "2026-10-02T01:37:20",
+    "amount": 48.18,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4952",
+    "card_id": "CARD_9087",
+    "timestamp": "2026-10-02T01:37:55",
+    "amount": 26.93,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4955",
+    "card_id": "CARD_9087",
+    "timestamp": "2026-10-02T01:38:30",
+    "amount": 86.39,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4957",
+    "card_id": "CARD_9087",
+    "timestamp": "2026-10-02T01:39:05",
+    "amount": 43.29,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T4979",
+    "card_id": "CARD_9051",
+    "timestamp": "2026-10-02T01:48:56",
+    "amount": 72119,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹72,119 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5247",
+    "card_id": "CARD_9008",
+    "timestamp": "2026-10-02T03:40:55",
+    "amount": 56594.03,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹56,594.03 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5356",
+    "card_id": "CARD_9117",
+    "timestamp": "2026-10-02T04:24:41",
+    "amount": 1896.76,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5358",
+    "card_id": "CARD_9117",
+    "timestamp": "2026-10-02T04:25:26",
+    "amount": 2326.31,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5422",
+    "card_id": "CARD_9071",
+    "timestamp": "2026-10-02T04:52:22",
+    "amount": 47.13,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T5425",
+    "card_id": "CARD_9071",
+    "timestamp": "2026-10-02T04:52:57",
+    "amount": 77.63,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T5427",
+    "card_id": "CARD_9071",
+    "timestamp": "2026-10-02T04:53:32",
+    "amount": 30.08,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T5504",
+    "card_id": "CARD_9068",
+    "timestamp": "2026-10-02T05:25:07",
+    "amount": 57694.61,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹57,694.61 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5531",
+    "card_id": "CARD_9059",
+    "timestamp": "2026-10-02T05:36:39",
+    "amount": 75067,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹75,067 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5542",
+    "card_id": "CARD_9050",
+    "timestamp": "2026-10-02T05:39:28",
+    "amount": 61044,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹61,044 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5677",
+    "card_id": "CARD_9005",
+    "timestamp": "2026-10-02T06:33:54",
+    "amount": 62470.93,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹62,470.93 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5703",
+    "card_id": "CARD_9055",
+    "timestamp": "2026-10-02T06:44:13",
+    "amount": 60715,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹60,715 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5716",
+    "card_id": "CARD_9062",
+    "timestamp": "2026-10-02T06:49:08",
+    "amount": 85088.1,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹85,088.10 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5719",
+    "card_id": "CARD_9041",
+    "timestamp": "2026-10-02T06:49:43",
+    "amount": 97807.24,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹97,807.24 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T5760",
+    "card_id": "CARD_9113",
+    "timestamp": "2026-10-02T07:03:14",
+    "amount": 9085.33,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5762",
+    "card_id": "CARD_9113",
+    "timestamp": "2026-10-02T07:03:59",
+    "amount": 6285.01,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5765",
+    "card_id": "CARD_9113",
+    "timestamp": "2026-10-02T07:04:44",
+    "amount": 8603.77,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5849",
+    "card_id": "CARD_9122",
+    "timestamp": "2026-10-02T07:39:50",
+    "amount": 5058.45,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5852",
+    "card_id": "CARD_9122",
+    "timestamp": "2026-10-02T07:40:35",
+    "amount": 6117.54,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5854",
+    "card_id": "CARD_9122",
+    "timestamp": "2026-10-02T07:41:20",
+    "amount": 8269.22,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5935",
+    "card_id": "CARD_9079",
+    "timestamp": "2026-10-02T08:13:34",
+    "amount": 32.83,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T5938",
+    "card_id": "CARD_9079",
+    "timestamp": "2026-10-02T08:14:09",
+    "amount": 91.15,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T5946",
+    "card_id": "CARD_9111",
+    "timestamp": "2026-10-02T08:15:56",
+    "amount": 7992.91,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5948",
+    "card_id": "CARD_9111",
+    "timestamp": "2026-10-02T08:16:41",
+    "amount": 6784.2,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T5949",
+    "card_id": "CARD_9056",
+    "timestamp": "2026-10-02T08:17:04",
+    "amount": 90381.06,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹90,381.06 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6062",
+    "card_id": "CARD_9031",
+    "timestamp": "2026-10-02T09:03:20",
+    "amount": 52154.15,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹52,154.15 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6120",
+    "card_id": "CARD_9072",
+    "timestamp": "2026-10-02T09:25:26",
+    "amount": 30.13,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T6122",
+    "card_id": "CARD_9022",
+    "timestamp": "2026-10-02T09:25:45",
+    "amount": 58786,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹58,786 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6124",
+    "card_id": "CARD_9072",
+    "timestamp": "2026-10-02T09:26:01",
+    "amount": 39.92,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T6251",
+    "card_id": "CARD_9085",
+    "timestamp": "2026-10-02T10:19:38",
+    "amount": 49.48,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T6253",
+    "card_id": "CARD_9085",
+    "timestamp": "2026-10-02T10:20:13",
+    "amount": 82.44,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T6255",
+    "card_id": "CARD_9085",
+    "timestamp": "2026-10-02T10:20:48",
+    "amount": 85.99,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T6421",
+    "card_id": "CARD_9063",
+    "timestamp": "2026-10-02T11:27:17",
+    "amount": 59352,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹59,352 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6640",
+    "card_id": "CARD_9034",
+    "timestamp": "2026-10-02T12:59:00",
+    "amount": 80926,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹80,926 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6659",
+    "card_id": "CARD_9025",
+    "timestamp": "2026-10-02T13:07:09",
+    "amount": 75442,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹75,442 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6864",
+    "card_id": "CARD_9028",
+    "timestamp": "2026-10-02T14:32:44",
+    "amount": 63942.17,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹63,942.17 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6903",
+    "card_id": "CARD_9039",
+    "timestamp": "2026-10-02T14:48:25",
+    "amount": 88377,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹88,377 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T6968",
+    "card_id": "CARD_9035",
+    "timestamp": "2026-10-02T15:17:34",
+    "amount": 97291.24,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹97,291.24 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7032",
+    "card_id": "CARD_9002",
+    "timestamp": "2026-10-02T15:43:44",
+    "amount": 56129,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹56,129 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7074",
+    "card_id": "CARD_9114",
+    "timestamp": "2026-10-02T15:59:26",
+    "amount": 6402.01,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7078",
+    "card_id": "CARD_9114",
+    "timestamp": "2026-10-02T16:00:11",
+    "amount": 4850.94,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7080",
+    "card_id": "CARD_9114",
+    "timestamp": "2026-10-02T16:00:56",
+    "amount": 3571.54,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7086",
+    "card_id": "CARD_9040",
+    "timestamp": "2026-10-02T16:03:07",
+    "amount": 59843.53,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹59,843.53 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7126",
+    "card_id": "CARD_9076",
+    "timestamp": "2026-10-02T16:20:14",
+    "amount": 75.23,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7128",
+    "card_id": "CARD_9076",
+    "timestamp": "2026-10-02T16:20:49",
+    "amount": 39.25,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7165",
+    "card_id": "CARD_9124",
+    "timestamp": "2026-10-02T16:34:02",
+    "amount": 4919.85,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7168",
+    "card_id": "CARD_9018",
+    "timestamp": "2026-10-02T16:34:21",
+    "amount": 62431,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹62,431 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7171",
+    "card_id": "CARD_9124",
+    "timestamp": "2026-10-02T16:34:47",
+    "amount": 1972.34,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7173",
+    "card_id": "CARD_9124",
+    "timestamp": "2026-10-02T16:35:32",
+    "amount": 4556.53,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7210",
+    "card_id": "CARD_9082",
+    "timestamp": "2026-10-02T16:49:20",
+    "amount": 77.46,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7212",
+    "card_id": "CARD_9082",
+    "timestamp": "2026-10-02T16:49:55",
+    "amount": 89.8,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7214",
+    "card_id": "CARD_9082",
+    "timestamp": "2026-10-02T16:50:30",
+    "amount": 41.57,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7216",
+    "card_id": "CARD_9082",
+    "timestamp": "2026-10-02T16:51:05",
+    "amount": 36.38,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY",
+      "CARD_TEST"
+    ],
+    "reason": "6 txns in 10 min (limit 5); 6 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7222",
+    "card_id": "CARD_9004",
+    "timestamp": "2026-10-02T16:53:07",
+    "amount": 61444.79,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹61,444.79 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7225",
+    "card_id": "CARD_9023",
+    "timestamp": "2026-10-02T16:53:39",
+    "amount": 77601.42,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹77,601.42 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7331",
+    "card_id": "CARD_9049",
+    "timestamp": "2026-10-02T17:35:55",
+    "amount": 79370,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹79,370 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7396",
+    "card_id": "CARD_9012",
+    "timestamp": "2026-10-02T18:03:29",
+    "amount": 61133,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹61,133 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7416",
+    "card_id": "CARD_9069",
+    "timestamp": "2026-10-02T18:10:20",
+    "amount": 80239.66,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹80,239.66 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7419",
+    "card_id": "CARD_9064",
+    "timestamp": "2026-10-02T18:11:28",
+    "amount": 86947,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹86,947 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7441",
+    "card_id": "CARD_9088",
+    "timestamp": "2026-10-02T18:19:48",
+    "amount": 66.76,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7443",
+    "card_id": "CARD_9088",
+    "timestamp": "2026-10-02T18:20:23",
+    "amount": 49.2,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7467",
+    "card_id": "CARD_9024",
+    "timestamp": "2026-10-02T18:30:29",
+    "amount": 70971,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹70,971 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7477",
+    "card_id": "CARD_9070",
+    "timestamp": "2026-10-02T18:33:16",
+    "amount": 39.3,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "3 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7480",
+    "card_id": "CARD_9070",
+    "timestamp": "2026-10-02T18:33:51",
+    "amount": 75.13,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "4 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7483",
+    "card_id": "CARD_9070",
+    "timestamp": "2026-10-02T18:34:26",
+    "amount": 41.71,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "CARD_TEST"
+    ],
+    "reason": "5 txns under ₹100 in 5 min (limit 3)"
+  },
+  {
+    "txn_id": "T7524",
+    "card_id": "CARD_9045",
+    "timestamp": "2026-10-02T18:51:21",
+    "amount": 78311.27,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹78,311.27 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7609",
+    "card_id": "CARD_9027",
+    "timestamp": "2026-10-02T19:26:45",
+    "amount": 55017,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹55,017 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7637",
+    "card_id": "CARD_9036",
+    "timestamp": "2026-10-02T19:37:49",
+    "amount": 67397,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹67,397 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T7927",
+    "card_id": "CARD_9131",
+    "timestamp": "2026-10-02T21:36:40",
+    "amount": 6138.87,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "6 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7930",
+    "card_id": "CARD_9131",
+    "timestamp": "2026-10-02T21:37:25",
+    "amount": 8845.9,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "7 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T7934",
+    "card_id": "CARD_9131",
+    "timestamp": "2026-10-02T21:38:10",
+    "amount": 2232.14,
+    "merchant_category": "digital",
+    "rules_hit": [
+      "VELOCITY"
+    ],
+    "reason": "8 txns in 10 min (limit 5)"
+  },
+  {
+    "txn_id": "T8070",
+    "card_id": "CARD_9000",
+    "timestamp": "2026-10-02T22:34:41",
+    "amount": 57288.23,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹57,288.23 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T8086",
+    "card_id": "CARD_9030",
+    "timestamp": "2026-10-02T22:41:24",
+    "amount": 68158,
+    "merchant_category": "electronics",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹68,158 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T8160",
+    "card_id": "CARD_9016",
+    "timestamp": "2026-10-02T23:12:18",
+    "amount": 55391.62,
+    "merchant_category": "other",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹55,391.62 exceeds limit ₹50,000"
+  },
+  {
+    "txn_id": "T8180",
+    "card_id": "CARD_9043",
+    "timestamp": "2026-10-02T23:20:21",
+    "amount": 69737.47,
+    "merchant_category": "travel",
+    "rules_hit": [
+      "HIGH_AMOUNT"
+    ],
+    "reason": "Transaction amount ₹69,737.47 exceeds limit ₹50,000"
+  }
+]

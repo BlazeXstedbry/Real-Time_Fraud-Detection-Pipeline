@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RiskShield Risk Operations Console | PST_AD_171</title>
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B1120'><path d='M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.2 13.4l-3.2-3.2 1.4-1.4 1.8 1.8 4.2-4.2 1.4 1.4-5.6 5.6z'/></svg>">
+
+  <!-- Fonts: Public Sans & Source Code Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Early Theme Bootstrap (Prevents Flash of Wrong Theme) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('pst_ad_171_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Bootstrap 5 Grid & Modal Utilities -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Institutional FinTech Risk Console Design System -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js for Telemetry Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Firebase SDK (v10 compat) for Google OAuth & Firestore RBAC -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Project Configuration -->
+  <script src="firebase-config.js"></script>
+</head>
+
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <div class="brand-identity">
+            <span class="brand-title">PST_AD_171</span>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-subtitle">RiskShield Engine</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="app-nav ms-2" aria-label="Primary sections">
+          <a href="#overviewSection" class="nav-tab-btn active" data-section="overview">Overview</a>
+          <a href="#analyticsSection" class="nav-tab-btn" data-section="analytics">Analytics</a>
+          <a href="#alertsSection" class="nav-tab-btn" data-section="alerts">Fraud Alerts</a>
+          <a href="#settings" class="nav-tab-btn" data-section="settings" id="navRulesLink">Rule Settings</a>
+        </nav>
+      </div>
+
+      <!-- Active User & Session Profile -->
+      <div id="userProfileStrip" class="user-strip">
+        <div class="user-identity-pill">
+          <div id="userAvatar" class="user-avatar-circle" aria-hidden="true">U</div>
+          <span id="userEmailDisplay" class="user-email-text">authenticating...</span>
+          <span id="userRoleBadge" class="badge-role-analyst">Risk Analyst</span>
+        </div>
+
+        <button type="button" id="btnThemeToggle" class="btn-console-outline theme-toggle-btn"
+          aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color mode">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" id="btnOpenRulesModal" class="btn-console-outline" aria-label="Open rule settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14" />
+            <line x1="4" y1="10" x2="4" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12" y2="3" />
+            <line x1="20" y1="21" x2="20" y2="16" />
+            <line x1="20" y1="12" x2="20" y2="3" />
+            <line x1="1" y1="14" x2="7" y2="14" />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="17" y1="16" x2="23" y2="16" />
+          </svg>
+          <span class="btn-label-hide-sm">Rules</span>
+        </button>
+
+        <button type="button" id="btnSignOut" class="btn-console-outline btn-console-danger" aria-label="Sign out">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span class="btn-label-hide-sm">Sign out</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-navigation -->
+    <nav class="mobile-subnav" aria-label="Mobile sections">
+      <a href="#overviewSection" class="nav-tab-btn active" data-section="overview">Overview</a>
+      <a href="#analyticsSection" class="nav-tab-btn" data-section="analytics">Analytics</a>
+      <a href="#alertsSection" class="nav-tab-btn" data-section="alerts">Fraud Alerts</a>
+      <a href="#settings" class="nav-tab-btn" data-section="settings">Rule Settings</a>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="dashboard-main">
+
+    <!-- Section 1: Dashboard Overview & Unified KPI Strip -->
+    <section id="overviewSection" class="mb-4">
+      <div class="section-header-row">
+        <div>
+          <h1 class="page-title">Risk Operations Overview</h1>
+          <p class="section-subtitle">Deterministic sliding-window monitoring across card velocity, card testing, and
+            amount anomalies</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-pill-live" id="pipelineLiveBadge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            Stream Active
+          </span>
+          <button type="button" id="btnRefreshData" class="btn-console-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            Reload data
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label">Total transactions</div>
+          <div class="kpi-value" id="kpiTotalAnalyzed">—</div>
+          <div class="kpi-meta">Ingested stream batch</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Flagged incidents</div>
+          <div class="kpi-value kpi-value-alert" id="kpiTotalFlagged">—</div>
+          <div class="kpi-meta kpi-meta-alert" id="kpiFraudRate">Calculating rate</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Normal transactions</div>
+          <div class="kpi-value" id="kpiNormalCount">—</div>
+          <div class="kpi-meta" id="kpiNormalMeta">Clean traffic share</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">At-risk volume</div>
+          <div class="kpi-value" id="kpiFlaggedVolume">—</div>
+          <div class="kpi-meta">Intercepted exposure</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Engine throughput</div>
+          <div class="kpi-value" id="kpiPipelineSLA">&lt; 0.1s</div>
+          <div class="kpi-meta">O(1) per-card deque</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Analytics & Telemetry -->
+    <section id="analyticsSection" class="mb-4">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Telemetry &amp; Distribution Analysis</h2>
+          <p class="section-subtitle">Hourly transaction profile, amount-bracket incidence, and generated matplotlib
+            artifacts</p>
+        </div>
+        <div class="segmented-group" role="group" aria-label="Telemetry view mode">
+          <button type="button" id="btnViewInteractive" class="segment-btn active" aria-pressed="true">Interactive
+            charts</button>
+          <button type="button" id="btnToggleMatplotlib" class="segment-btn" aria-pressed="false">Matplotlib
+            reports</button>
+        </div>
+      </div>
+
+      <!-- Live Interactive Charts -->
+      <div class="chart-grid" id="interactiveChartsRow">
+        <div class="surface-panel chart-panel">
+          <div class="chart-panel-header">
+            <h3 class="chart-panel-title">Hourly Transaction Volume (00:00 – 23:00) for two days.</h3>
+            <span class="chart-panel-caption" id="hourlyChartCaption">Normal vs. Flagged traffic</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartHourlyCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="surface-panel chart-panel">
+          <div class="chart-panel-header">
+            <h3 class="chart-panel-title">Fraud Rate by Amount Bracket</h3>
+            <span class="chart-panel-caption" id="bracketChartCaption">Incidents by tier</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartBracketCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Static Matplotlib Artifacts (FR-09 Stretch) -->
+      <div class="artifact-grid d-none" id="matplotlibArtifactsRow">
+        <div class="surface-panel artifact-panel">
+          <span class="artifact-title">Hourly Volume (Normal vs. Fraud)</span>
+          <div class="artifact-plate">
+            <img src="charts/hourly_transaction_volume.png" alt="Hourly normal versus fraudulent transaction volume chart"
+              class="artifact-img" id="imgMatplot1">
+          </div>
+        </div>
+        <div class="surface-panel artifact-panel">
+          <span class="artifact-title">Fraud Rate by Amount Bracket</span>
+          <div class="artifact-plate">
+            <img src="charts/fraud_rate_by_amount.png" alt="Empirical fraud rate across transaction amount brackets chart"
+              class="artifact-img" id="imgMatplot2">
+          </div>
+        </div>
+        <div class="surface-panel artifact-panel">
+          <span class="artifact-title">Fraud Volume by Merchant Category</span>
+          <div class="artifact-plate">
+            <img src="charts/fraud_by_category.png" alt="Fraud incidents broken down by merchant category chart"
+              class="artifact-img" id="imgMatplot3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Flagged Transactions Ledger -->
+    <section id="alertsSection" class="surface-panel">
+      <div class="alerts-toolbar">
+        <!-- Rule Filter Segmented Buttons -->
+        <div class="segmented-group" id="ruleFilterButtonGroup" role="group" aria-label="Filter alerts by rule">
+          <button type="button" class="filter-btn active" data-filter="ALL">
+            All alerts <span class="filter-count" id="countAll">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="VELOCITY">
+            Velocity <span class="filter-count" id="countVelocity">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="CARD_TEST">
+            Card testing <span class="filter-count" id="countCardTest">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="HIGH_AMOUNT">
+            High amount <span class="filter-count" id="countHighAmount">0</span>
+          </button>
+        </div>
+
+        <!-- Search & CSV Export -->
+        <div class="alerts-actions">
+          <div class="search-field-wrap">
+            <svg class="search-field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="searchInput" class="search-field-input"
+              placeholder="Search txn ID, card ID, category..." aria-label="Search flagged transactions">
+          </div>
+          <button type="button" id="btnExportCSV" class="btn-console-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-scroll-wrap">
+        <table class="data-table" id="flaggedTable">
+          <thead>
+            <tr>
+              <th data-sort="txn_id" tabindex="0" aria-sort="none">
+                <span class="th-sort-inner">
+                  Txn ID
+                  <svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                </span>
+              </th>
+              <th data-sort="card_id" tabindex="0" aria-sort="none">
+                <span class="th-sort-inner">
+                  Card ID
+                  <svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                </span>
+              </th>
+              <th data-sort="timestamp" tabindex="0" aria-sort="ascending" class="sort-active">
+                <span class="th-sort-inner">
+                  Timestamp
+                  <svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                </span>
+              </th>
+              <th data-sort="amount" tabindex="0" aria-sort="none" class="text-end">
+                <span class="th-sort-inner justify-content-end w-100">
+                  Amount (₹)
+                  <svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                </span>
+              </th>
+              <th>Category</th>
+              <th>Rules triggered</th>
+              <th data-sort="reason" tabindex="0" aria-sort="none">
+                <span class="th-sort-inner">
+                  Explanation
+                  <svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m7 15 5 5 5-5" />
+                    <path d="m7 9 5-5 5 5" />
+                  </svg>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="flaggedTableBody">
+            <!-- Populated strictly via element.textContent -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty / Missing State Banner -->
+      <div id="tableStatusBanner" class="table-empty-state d-none">
+        <span id="tableStatusText">No records found.</span>
+      </div>
+
+      <!-- Pagination & Status Footer -->
+      <div class="table-footer">
+        <span class="text-caption tabular-nums" id="paginationStatus">Loading flags...</span>
+        <div class="d-flex align-items-center gap-2">
+          <label for="pageSizeSelect" class="visually-hidden">Rows per page</label>
+          <select id="pageSizeSelect" class="page-size-select">
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">100 / page</option>
+            <option value="all">All</option>
+          </select>
+          <div class="d-flex align-items-center gap-1">
+            <button type="button" id="btnPrevPage" class="btn-console-outline">Prev</button>
+            <button type="button" id="btnNextPage" class="btn-console-outline">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rule Settings Modal -->
+  <div class="modal fade" id="rulesModal" tabindex="-1" aria-labelledby="rulesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-console-content">
+        <div class="modal-console-header">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="modal-title fw-bold fs-6 m-0" id="rulesModalLabel">Pipeline Rule Configuration</h2>
+            <span id="modalRoleBadge" class="badge-role-analyst ms-1">Risk Analyst</span>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close rule settings"></button>
+        </div>
+
+        <div class="modal-console-body">
+          <!-- Read-Only Banner for Analysts -->
+          <div id="ruleLockBanner" class="lock-banner d-none">
+            <svg class="lock-banner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <div>
+              <strong>Read-only session:</strong> Threshold updates require an authorized <strong>Risk Admin</strong>
+              account (<code>avyukt.blazex@gmail.com</code> or
+              <code>tanay.pstju26@medhaviskillsuniversity.edu.in</code>).
+            </div>
+          </div>
+
+          <form id="rulesForm">
+            <!-- 1. VELOCITY Rule -->
+            <div class="rule-row">
+              <div class="rule-row-header">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" id="ruleVelEnabled" checked
+                      aria-label="Enable VELOCITY rule">
+                  </div>
+                  <label for="ruleVelEnabled" class="fw-semibold text-caption m-0">VELOCITY rule</label>
+                </div>
+                <span class="pill-badge pill-velocity">Sliding deque</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="ruleVelWindow" class="form-label text-caption mb-1">Sliding window (minutes,
+                    1–1440)</label>
+                  <input type="number" id="ruleVelWindow" class="form-control form-control-sm rule-input" min="1"
+                    max="1440" value="10">
+                </div>
+                <div class="col-sm-6">
+                  <label for="ruleVelMax" class="form-label text-caption mb-1">Max allowed transactions (&gt;
+                    0)</label>
+                  <input type="number" id="ruleVelMax" class="form-control form-control-sm rule-input" min="1"
+                    value="5">
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. CARD_TEST Rule -->
+            <div class="rule-row">
+              <div class="rule-row-header">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" id="ruleCardTestEnabled" checked
+                      aria-label="Enable CARD_TEST rule">
+                  </div>
+                  <label for="ruleCardTestEnabled" class="fw-semibold text-caption m-0">CARD_TEST rule</label>
+                </div>
+                <span class="pill-badge pill-card-test">&lt; ₹100 micro-bursts</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="ruleCardTestWindow" class="form-label text-caption mb-1">Sliding window (minutes,
+                    1–1440)</label>
+                  <input type="number" id="ruleCardTestWindow" class="form-control form-control-sm rule-input" min="1"
+                    max="1440" value="5">
+                </div>
+                <div class="col-sm-6">
+                  <label for="ruleCardTestMax" class="form-label text-caption mb-1">Trigger threshold (&ge;
+                    1)</label>
+                  <input type="number" id="ruleCardTestMax" class="form-control form-control-sm rule-input" min="1"
+                    value="3">
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. HIGH_AMOUNT Rule -->
+            <div class="rule-row">
+              <div class="rule-row-header">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" id="ruleHighAmtEnabled" checked
+                      aria-label="Enable HIGH_AMOUNT rule">
+                  </div>
+                  <label for="ruleHighAmtEnabled" class="fw-semibold text-caption m-0">HIGH_AMOUNT rule</label>
+                </div>
+                <span class="pill-badge pill-high-amount">Static ceiling</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="ruleHighAmtLimit" class="form-label text-caption mb-1">Single transaction ceiling
+                    (₹ &gt; 0)</label>
+                  <input type="number" id="ruleHighAmtLimit" class="form-control form-control-sm rule-input" min="1"
+                    value="50000">
+                </div>
+              </div>
+            </div>
+
+            <div id="ruleValidationAlert" class="alert alert-danger py-2 mt-2 mb-0 text-caption d-none" role="alert"></div>
+          </form>
+        </div>
+
+        <div class="modal-console-footer">
+          <button type="button" class="btn-console-outline" id="btnDownloadRules">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download rules.json
+          </button>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn-console-outline" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn-console-primary" id="btnSaveRules">Save &amp; apply thresholds</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split-Screen Institutional Role-Based Login Gate -->
+  <div id="loginGateModal" class="login-screen d-none" role="dialog" aria-modal="true"
+    aria-labelledby="loginPortalHeading">
+    <!-- Left Architectural Brand & Role Matrix Panel -->
+    <aside class="login-brand-panel">
+      <div class="login-brand-top">
+        <div class="login-brand-mark-row">
+          <span class="login-brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <span class="login-brand-code">PST_AD_171 · RiskShield</span>
+        </div>
+
+        <h2 class="login-hero-heading">Deterministic payment risk telemetry and rule governance.</h2>
+        <p class="login-hero-copy">
+          Monitor card-velocity bursts, micro-value card testing, and high-amount anomalies with per-card sliding
+          windows and explainable audit logs.
+        </p>
+
+        <div class="login-role-matrix" aria-label="Role capabilities">
+          <div class="login-role-item">
+            <span class="login-role-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </span>
+            <div>
+              <div class="login-role-name">Risk Analyst</div>
+              <p class="login-role-desc">Inspect flagged alerts, filter by triggered rule, search card tokens, export
+                CSV reports, and view read-only thresholds.</p>
+            </div>
+          </div>
+
+          <div class="login-role-item">
+            <span class="login-role-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+              </svg>
+            </span>
+            <div>
+              <div class="login-role-name">Risk Admin</div>
+              <p class="login-role-desc">Full analyst visibility plus live threshold calibration for VELOCITY,
+                CARD_TEST, and HIGH_AMOUNT rules with pipeline re-execution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand-footer">
+        <div class="login-spec-item">
+          <span class="login-spec-val">O(1) Deque</span>
+          <span class="login-spec-label">Per-card sliding window</span>
+        </div>
+        <div class="login-spec-item">
+          <span class="login-spec-val">3 Rules</span>
+          <span class="login-spec-label">Velocity · Card Test · Amount</span>
+        </div>
+        <div class="login-spec-item">
+          <span class="login-spec-val">RBAC Enforced</span>
+          <span class="login-spec-label">Firebase &amp; HTTP 403 gate</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Authentication Panel -->
+    <section class="login-form-panel" aria-label="Sign in">
+      <div class="login-form-container">
+        <div class="login-form-topbar">
+          <h1 class="login-form-heading" id="loginPortalHeading">Sign in to RiskShield</h1>
+          <button type="button" id="btnLoginThemeToggle" class="btn-console-outline theme-toggle-btn"
+            aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color mode">
+            <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+        <p class="login-form-subtitle">Authenticate with Google SSO or select a verified workspace profile.</p>
+
+        <!-- Google Sign-In Action -->
+        <button type="button" id="btnGoogleSignIn" class="btn-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+            <path fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="login-divider">or sign in with work email</div>
+
+        <form id="emailLoginForm" novalidate>
+          <div class="mb-3">
+            <label for="loginEmailInput" class="login-label">Work email address</label>
+            <input type="email" id="loginEmailInput" class="login-input" placeholder="name@organization.com" required
+              autocomplete="email">
+            <div id="loginFeedback" class="login-feedback d-none" role="alert"></div>
+          </div>
+
+          <div class="mb-3">
+            <span class="profile-picker-label">Verified workspace profiles</span>
+            <div class="profile-picker-list">
+              <button type="button" class="profile-option-btn demo-chip" data-fill="avyukt.blazex@gmail.com">
+                <span class="profile-option-meta">
+                  <span class="profile-option-name">Avyukt Mishra</span>
+                  <span class="profile-option-email">avyukt.blazex@gmail.com</span>
+                </span>
+                <span class="badge-role-admin">Risk Admin</span>
+              </button>
+
+              <button type="button" class="profile-option-btn demo-chip"
+                data-fill="tanay.pstju26@medhaviskillsuniversity.edu.in">
+                <span class="profile-option-meta">
+                  <span class="profile-option-name">Tanay Agarwal</span>
+                  <span class="profile-option-email">tanay.pstju26@medhaviskillsuniversity.edu.in</span>
+                </span>
+                <span class="badge-role-admin">Risk Admin</span>
+              </button>
+
+              <button type="button" class="profile-option-btn demo-chip" data-fill="analyst@riskshield.internal">
+                <span class="profile-option-meta">
+                  <span class="profile-option-name">Operations Analyst</span>
+                  <span class="profile-option-email">analyst@riskshield.internal</span>
+                </span>
+                <span class="badge-role-analyst">Risk Analyst</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btnLoginSubmit" class="btn-console-primary btn-login-submit">
+            Sign in &amp; open console
+          </button>
+        </form>
+
+        <div class="login-security-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span>Role permissions are verified against Firestore RBAC and backend policy checks.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container-custom" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>

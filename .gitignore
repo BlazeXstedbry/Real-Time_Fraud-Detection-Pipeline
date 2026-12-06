@@ -1,0 +1,23 @@
+# Python cache & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Sensitive / real credit card data files (PRD Section 11)
+creditcard.csv
+data/real_*.csv
+data/creditcard.csv
+data/raw_*.csv
+*.zip
+
+# Local test runs & temp
+charts/*.tmp
+.server.log
