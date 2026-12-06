@@ -16,7 +16,7 @@
   // Constants
   const ADMIN_EMAILS = [
     'avyukt.blazex@gmail.com',
-    'tanay.pstju26@medhaviskillsuniversity.edu.in'
+    'tanay1453ag@gmail.com'
   ];
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,9 +41,9 @@
 
   // DOM Elements
   const loginGateModal = document.getElementById('loginGateModal');
-  const btnGoogleSignIn = document.getElementById('btnGoogleSignIn');
-  const emailLoginForm = document.getElementById('emailLoginForm');
-  const loginEmailInput = document.getElementById('loginEmailInput');
+  const btnGoogleAdminSignIn = document.getElementById('btnGoogleAdminSignIn');
+  const btnContinueAnalyst = document.getElementById('btnContinueAnalyst');
+  const btnGoogleAnalystSignIn = document.getElementById('btnGoogleAnalystSignIn');
   const loginFeedback = document.getElementById('loginFeedback');
   
   const userProfileStrip = document.getElementById('userProfileStrip');
@@ -161,10 +161,22 @@
     return 'RISK_ANALYST';
   }
 
+  function showLoginError(message) {
+    if (!loginFeedback) return;
+    loginFeedback.textContent = message;
+    loginFeedback.classList.remove('d-none');
+  }
+
+  function clearLoginError() {
+    if (!loginFeedback) return;
+    loginFeedback.textContent = '';
+    loginFeedback.classList.add('d-none');
+  }
+
   async function initAuthSession() {
-    // 1. Check if Firebase Auth is active
-    if (window.FirebaseManager && window.FirebaseManager.auth) {
-      window.FirebaseManager.auth.onAuthStateChanged(async (user) => {
+    // 1. Verify active Firebase Google session first
+    if (window.FirebaseManager && window.FirebaseManager.auth && window.FirebaseManager.isConfigured()) {
+      window.FirebaseManager.auth.onAuthStateChanged((user) => {
         if (user) {
           const email = normalizeEmail(user.email);
           const role = determineRole(email);
@@ -173,25 +185,26 @@
             role: role,
             name: user.displayName || email.split('@')[0],
             photoURL: user.photoURL,
+            authProvider: 'google',
             loginTime: new Date().toISOString()
           };
           safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
           hideLoginModal();
           applyUserSession();
-          return;
         }
       });
     }
 
-    // 2. Check cached session in localStorage
+    // 2. Only auto-restore Analyst sessions from localStorage; Admin requires verified Firebase OAuth
     const raw = safeStorageGet(STORAGE_KEY_AUTH);
     if (raw) {
       try {
         const session = JSON.parse(raw);
-        if (session && session.email && EMAIL_REGEX.test(session.email)) {
-          currentUser = session;
-          // Re-verify role against strict admin list
-          currentUser.role = determineRole(currentUser.email);
+        if (session && session.email && EMAIL_REGEX.test(session.email) && session.role === 'RISK_ANALYST') {
+          currentUser = {
+            ...session,
+            role: 'RISK_ANALYST'
+          };
           hideLoginModal();
           applyUserSession();
           return;
@@ -199,6 +212,7 @@
       } catch (e) {
         console.warn('Session parse error:', e);
       }
+      safeStorageRemove(STORAGE_KEY_AUTH);
     }
 
     // Otherwise show login modal
@@ -208,9 +222,7 @@
   function showLoginModal() {
     loginGateModal.classList.remove('d-none');
     document.body.classList.add('auth-locked');
-    loginEmailInput.value = '';
-    loginFeedback.classList.add('d-none');
-    document.querySelectorAll('.demo-chip').forEach(btn => btn.classList.remove('active'));
+    clearLoginError();
   }
 
   function hideLoginModal() {
@@ -218,58 +230,90 @@
     document.body.classList.remove('auth-locked');
   }
 
-  async function handleGoogleSignIn() {
+  async function handleGoogleAdminSignIn() {
+    clearLoginError();
+
+    if (!window.FirebaseManager || !window.FirebaseManager.auth || !window.FirebaseManager.isConfigured()) {
+      showLoginError('Google Sign-In requires live Firebase OAuth credentials in firebase-config.js. Admin access cannot be bypassed without Google verification.');
+      return;
+    }
+
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const result = await window.FirebaseManager.auth.signInWithPopup(provider);
+      const email = normalizeEmail(result.user.email);
+
+      if (!ADMIN_EMAILS.includes(email)) {
+        await window.FirebaseManager.auth.signOut().catch(() => {});
+        safeStorageRemove(STORAGE_KEY_AUTH);
+        showLoginError(`Access denied for ${email}. Only authorized Risk Admin Google accounts are accepted here. Use Risk Analyst access below.`);
+        return;
+      }
+
+      currentUser = {
+        email: email,
+        role: 'RISK_ADMIN',
+        name: result.user.displayName || email.split('@')[0],
+        photoURL: result.user.photoURL,
+        authProvider: 'google',
+        loginTime: new Date().toISOString()
+      };
+      safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+      hideLoginModal();
+      applyUserSession();
+      showToast(`Verified Risk Admin: ${email}`);
+    } catch (err) {
+      console.error('Firebase Admin Google Sign-In error:', err);
+      showLoginError(err.message || 'Google Sign-In failed. Please try again.');
+    }
+  }
+
+  function handleContinueAsAnalyst() {
+    clearLoginError();
+    currentUser = {
+      email: 'analyst@riskshield.local',
+      role: 'RISK_ANALYST',
+      name: 'Risk Analyst',
+      photoURL: null,
+      authProvider: 'open',
+      loginTime: new Date().toISOString()
+    };
+    safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+    hideLoginModal();
+    applyUserSession();
+    showToast('Signed in as Risk Analyst (read-only)');
+  }
+
+  async function handleGoogleAnalystSignIn() {
+    clearLoginError();
+
     if (window.FirebaseManager && window.FirebaseManager.auth && window.FirebaseManager.isConfigured()) {
       try {
         const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
         const result = await window.FirebaseManager.auth.signInWithPopup(provider);
         const email = normalizeEmail(result.user.email);
-        const role = determineRole(email);
         currentUser = {
           email: email,
-          role: role,
+          role: 'RISK_ANALYST',
           name: result.user.displayName || email.split('@')[0],
           photoURL: result.user.photoURL,
+          authProvider: 'google',
           loginTime: new Date().toISOString()
         };
         safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
         hideLoginModal();
         applyUserSession();
-        showToast(`Google Sign-In successful: ${email}`);
+        showToast(`Signed in as Risk Analyst: ${email}`);
       } catch (err) {
-        console.error('Firebase Google Sign-In error:', err);
-        showToast(err.message || 'Google Sign-In error', 'error');
+        console.error('Firebase Analyst Google Sign-In error:', err);
+        showLoginError(err.message || 'Google Sign-In failed.');
       }
-    } else {
-      // Local development fallback: demonstrate Google OAuth flow
-      const demoEmail = 'analyst@riskshield.internal';
-      handleDirectEmailLogin(demoEmail, 'Google User');
-      showToast('Firebase project unconfigured: logged in via OAuth demo');
-    }
-  }
-
-  function handleDirectEmailLogin(email, name = '') {
-    const normalized = normalizeEmail(email);
-    if (!EMAIL_REGEX.test(normalized)) {
-      loginFeedback.textContent = 'Please enter a valid email address';
-      loginFeedback.classList.remove('d-none');
-      return false;
+      return;
     }
 
-    const role = determineRole(normalized);
-    currentUser = {
-      email: normalized,
-      role: role,
-      name: name || normalized.split('@')[0],
-      photoURL: null,
-      loginTime: new Date().toISOString()
-    };
-
-    safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
-    hideLoginModal();
-    applyUserSession();
-    showToast(`Signed in: ${normalized}`);
-    return true;
+    handleContinueAsAnalyst();
   }
 
   function applyUserSession() {
@@ -1076,32 +1120,16 @@
       btnLoginThemeToggle.addEventListener('click', toggleTheme);
     }
 
-    // Google Sign-In
-    btnGoogleSignIn.addEventListener('click', handleGoogleSignIn);
-
-    // Direct email login
-    emailLoginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      handleDirectEmailLogin(loginEmailInput.value);
-    });
-
-    // Demo account profile selection
-    const demoChips = document.querySelectorAll('.demo-chip');
-    demoChips.forEach(btn => {
-      btn.addEventListener('click', () => {
-        demoChips.forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-        loginEmailInput.value = btn.dataset.fill;
-        loginFeedback.classList.add('d-none');
-      });
-    });
-
-    loginEmailInput.addEventListener('input', () => {
-      const typed = normalizeEmail(loginEmailInput.value);
-      demoChips.forEach(c => {
-        c.classList.toggle('active', normalizeEmail(c.dataset.fill) === typed);
-      });
-    });
+    // Role-separated authentication bindings
+    if (btnGoogleAdminSignIn) {
+      btnGoogleAdminSignIn.addEventListener('click', handleGoogleAdminSignIn);
+    }
+    if (btnContinueAnalyst) {
+      btnContinueAnalyst.addEventListener('click', handleContinueAsAnalyst);
+    }
+    if (btnGoogleAnalystSignIn) {
+      btnGoogleAnalystSignIn.addEventListener('click', handleGoogleAnalystSignIn);
+    }
 
     // Sign out
     btnSignOut.addEventListener('click', handleSignOut);

@@ -22,7 +22,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 AUTHORIZED_ADMIN_EMAILS = [
     "avyukt.blazex@gmail.com",
-    "tanay.pstju26@medhaviskillsuniversity.edu.in",
+    "tanay1453ag@gmail.com",
 ]
 
 

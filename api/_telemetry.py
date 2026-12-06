@@ -9,7 +9,7 @@ from typing import Any, Dict, List
 
 AUTHORIZED_ADMIN_EMAILS = {
     "avyukt.blazex@gmail.com",
-    "tanay.pstju26@medhaviskillsuniversity.edu.in",
+    "tanay1453ag@gmail.com",
 }
 
 

@@ -59,7 +59,7 @@ Authentication is powered by **Firebase Authentication** with **Google OAuth** a
 
 | Role | Authorized Account(s) | Capabilities |
 | :--- | :--- | :--- |
-| **Risk Admin** | `avyukt.blazex@gmail.com`<br>`tanay.pstju26@medhaviskillsuniversity.edu.in` | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter, search, and export CSV<br>• **Full Edit Access** to rule thresholds (`window_minutes`, `max_count`, `limit`)<br>• Save & apply updated `config/rules.json` directly to the live pipeline via authenticated backend requests |
+| **Risk Admin** | `avyukt.blazex@gmail.com`<br>`tanay1453ag@gmail.com` | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter, search, and export CSV<br>• **Full Edit Access** to rule thresholds (`window_minutes`, `max_count`, `limit`)<br>• Save & apply updated `config/rules.json` directly to the live pipeline via authenticated backend requests |
 | **Risk Analyst** | Any other authenticated Google account | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter by rule, search by ID/category, sort columns, export CSV<br>• **Strictly Read-Only** access to Rule Settings with tamper-proof lock indicator |
 
 ### Security Implementation Highlights:

@@ -10,8 +10,10 @@ service cloud.firestore {
     // Helper: Check if user is an authorized Risk Admin
     function isRiskAdmin() {
       return isAuthenticated() && (
-        request.auth.token.email == 'avyukt.blazex@gmail.com' ||
-        request.auth.token.email == 'tanay.pstju26@medhaviskillsuniversity.edu.in' ||
+        (request.auth.token.email_verified == true && (
+          request.auth.token.email == 'avyukt.blazex@gmail.com' ||
+          request.auth.token.email == 'tanay1453ag@gmail.com'
+        )) ||
         request.auth.token.admin == true
       );
     }

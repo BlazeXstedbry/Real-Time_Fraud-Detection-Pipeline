@@ -19,7 +19,7 @@ const firebaseConfig = {
 // Authorized Risk Admin emails (enforced strictly via backend & security rules)
 const AUTHORIZED_ADMIN_EMAILS = [
   "avyukt.blazex@gmail.com",
-  "tanay.pstju26@medhaviskillsuniversity.edu.in"
+  "tanay1453ag@gmail.com"
 ];
 
 // Check if Firebase credentials have been configured with a live project
