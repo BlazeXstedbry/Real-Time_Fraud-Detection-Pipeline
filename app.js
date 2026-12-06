@@ -3,7 +3,7 @@
  * Monochrome FinTech Dashboard Client
  * 
  * Features:
- * - Google OAuth & Firebase Authentication with Firestore RBAC
+ * - Role-based authentication (2-email Risk Admin allowlist + open Risk Analyst access)
  * - Strict Role-Based Access Control (Admin vs Analyst)
  * - Dynamic 2D Financial Analytics Charts (Chart.js)
  * - XSS-proof DOM rendering strictly via textContent
@@ -41,9 +41,9 @@
 
   // DOM Elements
   const loginGateModal = document.getElementById('loginGateModal');
-  const btnGoogleAdminSignIn = document.getElementById('btnGoogleAdminSignIn');
+  const adminLoginForm = document.getElementById('adminLoginForm');
+  const adminEmailInput = document.getElementById('adminEmailInput');
   const btnContinueAnalyst = document.getElementById('btnContinueAnalyst');
-  const btnGoogleAnalystSignIn = document.getElementById('btnGoogleAnalystSignIn');
   const loginFeedback = document.getElementById('loginFeedback');
   
   const userProfileStrip = document.getElementById('userProfileStrip');
@@ -173,37 +173,18 @@
     loginFeedback.classList.add('d-none');
   }
 
-  async function initAuthSession() {
-    // 1. Verify active Firebase Google session first
-    if (window.FirebaseManager && window.FirebaseManager.auth && window.FirebaseManager.isConfigured()) {
-      window.FirebaseManager.auth.onAuthStateChanged((user) => {
-        if (user) {
-          const email = normalizeEmail(user.email);
-          const role = determineRole(email);
-          currentUser = {
-            email: email,
-            role: role,
-            name: user.displayName || email.split('@')[0],
-            photoURL: user.photoURL,
-            authProvider: 'google',
-            loginTime: new Date().toISOString()
-          };
-          safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
-          hideLoginModal();
-          applyUserSession();
-        }
-      });
-    }
-
-    // 2. Only auto-restore Analyst sessions from localStorage; Admin requires verified Firebase OAuth
+  function initAuthSession() {
     const raw = safeStorageGet(STORAGE_KEY_AUTH);
     if (raw) {
       try {
         const session = JSON.parse(raw);
-        if (session && session.email && EMAIL_REGEX.test(session.email) && session.role === 'RISK_ANALYST') {
+        if (session && session.email && EMAIL_REGEX.test(session.email)) {
+          const email = normalizeEmail(session.email);
           currentUser = {
-            ...session,
-            role: 'RISK_ANALYST'
+            email: email,
+            role: determineRole(email),
+            name: session.name || email.split('@')[0],
+            loginTime: session.loginTime || new Date().toISOString()
           };
           hideLoginModal();
           applyUserSession();
@@ -215,13 +196,13 @@
       safeStorageRemove(STORAGE_KEY_AUTH);
     }
 
-    // Otherwise show login modal
     showLoginModal();
   }
 
   function showLoginModal() {
     loginGateModal.classList.remove('d-none');
     document.body.classList.add('auth-locked');
+    if (adminEmailInput) adminEmailInput.value = '';
     clearLoginError();
   }
 
@@ -230,43 +211,31 @@
     document.body.classList.remove('auth-locked');
   }
 
-  async function handleGoogleAdminSignIn() {
+  function handleAdminLogin(rawEmail) {
     clearLoginError();
+    const email = normalizeEmail(rawEmail);
 
-    if (!window.FirebaseManager || !window.FirebaseManager.auth || !window.FirebaseManager.isConfigured()) {
-      showLoginError('Google Sign-In requires live Firebase OAuth credentials in firebase-config.js. Admin access cannot be bypassed without Google verification.');
-      return;
+    if (!EMAIL_REGEX.test(email)) {
+      showLoginError('Please enter a valid administrator email address.');
+      return false;
     }
 
-    try {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      const result = await window.FirebaseManager.auth.signInWithPopup(provider);
-      const email = normalizeEmail(result.user.email);
-
-      if (!ADMIN_EMAILS.includes(email)) {
-        await window.FirebaseManager.auth.signOut().catch(() => {});
-        safeStorageRemove(STORAGE_KEY_AUTH);
-        showLoginError(`Access denied for ${email}. Only authorized Risk Admin Google accounts are accepted here. Use Risk Analyst access below.`);
-        return;
-      }
-
-      currentUser = {
-        email: email,
-        role: 'RISK_ADMIN',
-        name: result.user.displayName || email.split('@')[0],
-        photoURL: result.user.photoURL,
-        authProvider: 'google',
-        loginTime: new Date().toISOString()
-      };
-      safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
-      hideLoginModal();
-      applyUserSession();
-      showToast(`Verified Risk Admin: ${email}`);
-    } catch (err) {
-      console.error('Firebase Admin Google Sign-In error:', err);
-      showLoginError(err.message || 'Google Sign-In failed. Please try again.');
+    if (!ADMIN_EMAILS.includes(email)) {
+      showLoginError('Access denied. Only authorized Risk Admin emails can sign in here. Use Risk Analyst access below.');
+      return false;
     }
+
+    currentUser = {
+      email: email,
+      role: 'RISK_ADMIN',
+      name: email.split('@')[0],
+      loginTime: new Date().toISOString()
+    };
+    safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+    hideLoginModal();
+    applyUserSession();
+    showToast(`Signed in as Risk Admin: ${email}`);
+    return true;
   }
 
   function handleContinueAsAnalyst() {
@@ -275,45 +244,12 @@
       email: 'analyst@riskshield.local',
       role: 'RISK_ANALYST',
       name: 'Risk Analyst',
-      photoURL: null,
-      authProvider: 'open',
       loginTime: new Date().toISOString()
     };
     safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
     hideLoginModal();
     applyUserSession();
     showToast('Signed in as Risk Analyst (read-only)');
-  }
-
-  async function handleGoogleAnalystSignIn() {
-    clearLoginError();
-
-    if (window.FirebaseManager && window.FirebaseManager.auth && window.FirebaseManager.isConfigured()) {
-      try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        const result = await window.FirebaseManager.auth.signInWithPopup(provider);
-        const email = normalizeEmail(result.user.email);
-        currentUser = {
-          email: email,
-          role: 'RISK_ANALYST',
-          name: result.user.displayName || email.split('@')[0],
-          photoURL: result.user.photoURL,
-          authProvider: 'google',
-          loginTime: new Date().toISOString()
-        };
-        safeStorageSet(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
-        hideLoginModal();
-        applyUserSession();
-        showToast(`Signed in as Risk Analyst: ${email}`);
-      } catch (err) {
-        console.error('Firebase Analyst Google Sign-In error:', err);
-        showLoginError(err.message || 'Google Sign-In failed.');
-      }
-      return;
-    }
-
-    handleContinueAsAnalyst();
   }
 
   function applyUserSession() {
@@ -354,13 +290,6 @@
   }
 
   function handleSignOut() {
-    if (window.FirebaseManager && window.FirebaseManager.auth) {
-      try {
-        window.FirebaseManager.auth.signOut();
-      } catch (e) {
-        console.warn('Firebase signout:', e);
-      }
-    }
     currentUser = null;
     safeStorageRemove(STORAGE_KEY_AUTH);
     showLoginModal();
@@ -1121,14 +1050,14 @@
     }
 
     // Role-separated authentication bindings
-    if (btnGoogleAdminSignIn) {
-      btnGoogleAdminSignIn.addEventListener('click', handleGoogleAdminSignIn);
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleAdminLogin(adminEmailInput ? adminEmailInput.value : '');
+      });
     }
     if (btnContinueAnalyst) {
       btnContinueAnalyst.addEventListener('click', handleContinueAsAnalyst);
-    }
-    if (btnGoogleAnalystSignIn) {
-      btnGoogleAnalystSignIn.addEventListener('click', handleGoogleAnalystSignIn);
     }
 
     // Sign out

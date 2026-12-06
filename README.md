@@ -1,9 +1,9 @@
 # Real-Time Fraud Detection Pipeline (`PST_AD_171`)
-**Minimalist Monochrome FinTech Dashboard, Sliding-Window Stream Engine & Google OAuth RBAC**
+**Dual-Mode FinTech Dashboard, Sliding-Window Stream Engine & Role-Based Access Control**
 
 ![Python](https://img.shields.io/badge/Python-3.13-black.svg)
 ![Theme](https://img.shields.io/badge/Design-Dual_Mode_FinTech-black.svg)
-![Auth](https://img.shields.io/badge/Auth-Google_OAuth_&_Firebase-black.svg)
+![Auth](https://img.shields.io/badge/Auth-Email_Allowlist_RBAC-black.svg)
 ![Tests](https://img.shields.io/badge/Pytest-13_Passed-black.svg)
 ![SLA](https://img.shields.io/badge/Throughput-10k_in_0.03s-black.svg)
 
@@ -35,9 +35,9 @@ This redesign implements an **extremely clean black-and-white visual theme** (pu
                                                  ▼
       ┌───────────────────────────────────────────────────────────────────────┐
       │                        RiskShield Dashboard UI                        │
-      │  • Monochrome FinTech Architecture (Zero gradients, zero 3D)          │
-      │  • Google OAuth & Firebase Authentication                             │
-      │  • Server-Side Role-Based Access Control (Admin vs Analyst)           │
+      │  • Dual-Mode FinTech Architecture (Light + Dark)                      │
+      │  • Built-In Role Authentication (Admin Allowlist vs Open Analyst)     │
+      │  • Server-Side Role-Based Access Control (HTTP 403 Enforcement)       │
       │  • 5 Executive KPIs Derived from Actual Dataset                       │
       │  • 2D Monochrome Telemetry Analytics (Chart.js + Matplotlib)          │
       │  • 7-Column Fraud Alerts Table with Filters, Sort & CSV Export        │
@@ -55,25 +55,19 @@ The application strictly adheres to the monochrome FinTech specification:
 
 ---
 
-## 4. Google OAuth Authentication & Security Model
+## 4. Role Authentication & Security Model
 
-Authentication is powered by **Firebase Authentication** with **Google OAuth** and server-side role resolution:
+Access is separated into two roles on the built-in RiskShield authentication page, backed by server-side RBAC enforcement:
 
 | Role | Authorized Account(s) | Capabilities |
 | :--- | :--- | :--- |
-| **Risk Admin** | `avyukt.blazex@gmail.com`<br>`tanay1453ag@gmail.com` | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter, search, and export CSV<br>• **Full Edit Access** to rule thresholds (`window_minutes`, `max_count`, `limit`)<br>• Save & apply updated `config/rules.json` directly to the live pipeline via authenticated backend requests |
-| **Risk Analyst** | Any other authenticated Google account | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter by rule, search by ID/category, sort columns, export CSV<br>• **Strictly Read-Only** access to Rule Settings with tamper-proof lock indicator |
+| **Risk Admin** | `avyukt.blazex@gmail.com`<br>`tanay1453ag@gmail.com` | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter, search, and export CSV<br>• **Full Edit Access** to rule thresholds (`window_minutes`, `max_count`, `limit`)<br>• Save & apply updated rules directly to the live pipeline via authenticated backend requests |
+| **Risk Analyst** | Open access (anyone) | • Full access to KPIs, 2D charts, and fraud alerts<br>• Filter by rule, search by ID/category, sort columns, export CSV<br>• **Strictly Read-Only** access to Rule Settings with tamper-proof lock indicator |
 
 ### Security Implementation Highlights:
-1. **No Client Role Escalation:** Roles are assigned based on trusted admin lists and Firestore `/roles/{uid}` documents. Modifying `localStorage` cannot elevate an Analyst to Admin.
-2. **Backend Header & Token Verification:** `server.py` and `api/rules.py` enforce authorization on `POST /api/rules`. Any unauthorized request receives `HTTP 403 Forbidden`.
-3. **Firestore Security Rules:** Defined in [`firestore.rules`](firestore.rules). Write access to `/roles/{uid}` is denied to all clients; write access to `/rules/{ruleId}` is restricted exclusively to authorized Admins.
-4. **Zero XSS Vulnerability:** All table cells, card IDs, and reasons are inserted via `element.textContent`, never `innerHTML`.
-
-### Enabling Live Google OAuth for Risk Admin
-1. In the **Firebase Console** (`Project Settings -> General -> Your apps -> Web app`), copy your `firebaseConfig` object and paste its values (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`) into [`firebase-config.js`](firebase-config.js).
-2. Under **Authentication -> Sign-in method**, enable the **Google** provider.
-3. Under **Authentication -> Settings -> Authorized domains**, add `real-time-fraud-detection-pipeline-livid.vercel.app` (and `localhost` for local testing).
+1. **No Client Role Escalation:** Roles are re-verified against the allowlist on every session restore; modifying `localStorage` cannot elevate an Analyst to Admin.
+2. **Backend Header Verification:** `server.py` and `api/rules.py` enforce authorization on `POST /api/rules`. Any unauthorized request receives `HTTP 403 Forbidden`.
+3. **Zero XSS Vulnerability:** All table cells, card IDs, and reasons are inserted via `element.textContent`, never `innerHTML`.
 
 ---
 
