@@ -1,7 +1,4 @@
 """
-Real-Time Fraud Detection Pipeline (PST_AD_171)
-Core Fraud Detection Engine & CLI
-
 Implements sliding-window velocity rules, card-testing detection,
 and high-amount anomaly detection in accordance with PRD specifications.
 """
