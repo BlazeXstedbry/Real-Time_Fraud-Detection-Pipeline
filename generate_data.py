@@ -1,6 +1,4 @@
 """
-Real-Time Fraud Synthetic Transaction Data Generator
-
 Generates 10,000 transaction rows with ~2% realistic fraud patterns:
 - Rapid Card-Testing bursts (< ₹100 micro-transactions within 5 minutes)
 - Velocity bursts (> 5 transactions within 10 minutes)
